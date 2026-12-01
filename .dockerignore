@@ -1,0 +1,41 @@
+# Keep credentials and local Docker state out of the image build context.
+# Added 2026-12-01 after a public image (ecosystemai/ecosystem-algorithms)
+# shipped a local Docker Hub login from the build machine (.docker/config.json).
+.git
+.github
+.docker/
+**/.docker
+**/.docker/config.json
+.token_seed
+**/.token_seed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+.ssh/
+.aws/
+.npmrc
+.pypirc
+*.log
+__pycache__/
+**/__pycache__/
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+venv/
+.cursor/
+.idea/
+.vscode/
+.DS_Store
+
+# Repo-specific build outputs and clutter
+# Sphinx build output (docs/ stays in git for GitHub Pages; do not ship either in the image)
+sphinx_documentation/build/
+docs/
+dist/
+*.egg-info/
+tmp/
+.eggs/
